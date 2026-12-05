@@ -2,8 +2,8 @@
   <div>
     <section>
       <hgroup>
-        <h1 class="text-5xl flex gap-5 items-baseline">
-          Hallo, ich bin <span class="font-serif text-6xl">Lukas</span> <PUIcon name="smile" />
+        <h1 class="text-5xl flex gap-5 items-baseline flex-wrap ">
+Hallo, ich bin <span class="font-serif text-6xl">Lukas</span> <PUIcon name="smile" />
         </h1>
         <p class="flex text-xl gap-4 mt-6">
           Man findet mich hier:

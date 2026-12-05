@@ -1,7 +1,7 @@
 <template>
   <div>
     <section class="max-w-3xl">
-      <h1 class="text-5xl">
+      <h1 class="text-5xl break-all">
         Datenschutzerklärung
       </h1>
       <p class="text-xl mt-6">
