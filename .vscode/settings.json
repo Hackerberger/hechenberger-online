@@ -1,0 +1,69 @@
+{
+  // Tailwind: treat CSS as Tailwind so @theme/@apply/@source are understood
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  // Tailwind v4: the CSS entry file is the config
+  "tailwindCSS.experimental.configFile": "app/assets/css/main.css",
+  "editor.quickSuggestions": {
+    "strings": true
+  },
+  "tailwindCSS.experimental.classRegex": [
+    "tw`(.*?)`",
+    "tw\\('(.*?)'\\)",
+    "tw\\(\\s*('(.*?)'|\"(.*?)\")\\s*\\)"
+  ],
+
+  // This is a Node/Nuxt project, not Deno
+  "deno.enable": false,
+
+  // ESLint (with stylistic rules) is the formatter for JS/TS/Vue: fix on save
+  "prettier.enable": false,
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.organizeImports": "never"
+  },
+  "eslint.useFlatConfig": true,
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "vue",
+    "html",
+    "json",
+    "jsonc",
+    "yaml"
+  ],
+
+  // Built-in formatters for the rest
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[css]": {
+    "editor.defaultFormatter": "vscode.css-language-features",
+    "editor.formatOnSave": true
+  },
+
+  // Keep the file watcher away from generated/dependency folders
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.nuxt/**": true,
+    "**/.output/**": true,
+    "**/.data/**": true,
+    "**/.git/objects/**": true
+  },
+  "search.exclude": {
+    "**/.nuxt": true,
+    "**/.output": true
+  },
+
+  // Use the workspace TypeScript (matches vue-tsc)
+  "js/ts.tsdk.path": "node_modules/typescript/lib"
+}
