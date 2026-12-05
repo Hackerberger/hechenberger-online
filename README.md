@@ -1,75 +1,34 @@
-# Nuxt Minimal Starter
+# hechenberger.online
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+My personal portfolio website, live at **[hechenberger.online](https://hechenberger.online)**.
 
-## Setup
+## Tech stack
 
-Make sure to install dependencies:
+- [Nuxt 4](https://nuxt.com) with static site generation
+- [Tailwind CSS 4](https://tailwindcss.com) via `@tailwindcss/vite`
+- [Paper UI](https://www.npmjs.com/package/@paper-ui/nuxt) components
+- [`@nuxt/fonts`](https://fonts.nuxt.com) to self-host all fonts, with no requests to third-party font CDNs
+- Hosted on [Netlify](https://www.netlify.com)
 
-```bash
-# npm
-npm install
+Paper UI ships with Tailwind 3 and loads its fonts from Google Fonts. A small local module,
+[`modules/paper-ui-tailwind-v4.ts`](modules/paper-ui-tailwind-v4.ts), strips both so the
+project runs on Tailwind 4 and makes no third-party requests.
 
-# pnpm
-pnpm install
+## Development
 
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Requires Node.js and [pnpm](https://pnpm.io).
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+pnpm install    # install dependencies
+pnpm dev        # dev server on http://localhost:3000
+pnpm lint       # ESLint
+pnpm typecheck  # vue-tsc
+pnpm generate   # build the static site into .output/public
+pnpm preview    # preview the production build
 ```
 
-## Production
+## License
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The source code is licensed under the [MIT License](LICENSE).
+The site's content (texts, images and personal information) is **not** covered by that
+license: © Lukas Hechenberger, all rights reserved.
