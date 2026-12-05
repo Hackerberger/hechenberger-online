@@ -1,4 +1,4 @@
-import { defineNuxtModule } from 'nuxt/kit'
+import { addVitePlugin, defineNuxtModule } from 'nuxt/kit'
 
 /**
  * @paper-ui/nuxt installs @nuxtjs/tailwindcss (Tailwind v3) on its own.
@@ -18,6 +18,18 @@ export default defineNuxtModule({
         .endsWith('/tailwindcss/tailwind.css')
 
     nuxt.options.css = nuxt.options.css.filter(entry => !isLegacyTailwindCss(entry))
+
+    // Paper UI's stylesheet @imports its fonts from fonts.googleapis.com, which
+    // sends every visitor's IP to Google (GDPR). Drop the import; @nuxt/fonts
+    // sees the font-family declarations and self-hosts those fonts instead.
+    addVitePlugin({
+      name: 'paper-ui-strip-google-fonts',
+      enforce: 'pre',
+      transform(code, id) {
+        if (!id.replaceAll('\\', '/').includes('/@paper-ui/nuxt/dist/runtime/style.css')) return
+        return code.replace(/@import\s+url\(\s*["']?https:\/\/fonts\.googleapis\.com[^)]*\)\s*;?/g, '')
+      },
+    })
 
     // Registered after @nuxtjs/tailwindcss's own hook, so this runs last
     nuxt.hook('modules:done', () => {
