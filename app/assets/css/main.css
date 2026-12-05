@@ -35,6 +35,6 @@
 
 @layer base {
   section {
-    @apply p-24;
+    @apply py-16 px-24;
   }
 }
